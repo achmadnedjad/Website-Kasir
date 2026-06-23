@@ -43,7 +43,7 @@ Tambahkan rule berikut:
 | Name            | Protocol | Host IP   | Host Port | Guest IP  | Guest Port |
 | --------------- | -------- | --------- | --------: | --------- | ---------: |
 | SSH             | TCP      | 127.0.0.1 |      2222 | kosongkan |         22 |
-| Website         | TCP      | 127.0.0.1 |      8080 | kosongkan |         80 |
+| Website         | TCP      | 127.0.0.1 |      8000 | kosongkan |       8000 |
 | Wazuh Dashboard | TCP      | 127.0.0.1 |      8443 | kosongkan |        443 |
 
 Setelah itu klik **OK**.
