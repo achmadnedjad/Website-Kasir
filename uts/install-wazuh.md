@@ -143,8 +143,118 @@ Maka website bisa dibuka dari browser host:
 ```text
 http://localhost:8080
 ```
+Untuk demo cepat Laravel, bisa menggunakan:
 
+php artisan serve --host=0.0.0.0 --port=8000
 ---
+
+
+Install Git, PHP, Composer, dan Extension Laravel
+sudo apt install git unzip curl composer php php-cli php-mbstring php-xml php-bcmath php-curl php-zip php-mysql -y
+
+Cek versi PHP:
+
+php -v
+
+Cek Composer:
+
+composer --version
+
+Install Dependency Laravel dengan Composer
+composer install
+
+Perintah ini akan membaca file:
+
+composer.json
+composer.lock
+
+Lalu Composer akan mengunduh dependency Laravel ke folder:
+
+vendor/
+
+Folder vendor/ biasanya tidak diupload ke GitHub, jadi harus dibuat ulang dengan composer install.
+
+5. Buat File .env
+
+Karena file .env tidak ikut diupload ke GitHub, buat dari contoh .env.example:
+
+cp .env.example .env
+6. Generate Application Key Laravel
+php artisan key:generate
+
+Perintah ini akan mengisi bagian:
+
+APP_KEY=
+
+di file .env.
+
+7. Atur Database di File .env
+
+Edit file .env:
+
+nano .env
+
+Contoh konfigurasi database:
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kasir_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+
+Simpan di nano:
+
+CTRL + O → Enter → CTRL + X
+8. Jalankan Migration Database
+
+Jika database sudah dibuat, jalankan:
+
+php artisan migrate
+
+Jika project memiliki seeder, bisa jalankan:
+
+php artisan db:seed
+
+Atau langsung:
+
+php artisan migrate --seed
+9. Jalankan Laravel untuk Demo
+
+Untuk menjalankan Laravel di Ubuntu Server:
+
+php artisan serve --host=0.0.0.0 --port=8000
+
+Laravel akan berjalan di port 8000.
+
+Jika Composer Error
+
+Coba update Composer package:
+
+composer update
+
+Jika masih error karena dependency, hapus folder vendor dan install ulang:
+
+rm -rf vendor
+composer install
+
+Name	Protocol	Host IP	Host Port	Guest IP	Guest Port
+Laravel Web	TCP	127.0.0.1	8000	kosongkan	8000
+
+Lalu di Ubuntu Server jalankan:
+
+git clone https://github.com/achmadnedjad/Website-Kasir.git
+cd Website-Kasir
+
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve --host=0.0.0.0 --port=8000
+
+Setelah itu buka di browser laptop:
+
+http://localhost:8000
+
 
 # 05-troubleshooting.md
 
