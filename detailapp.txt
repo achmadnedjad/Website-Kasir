@@ -1,0 +1,124 @@
+PROYEK: Sistem Informasi Kasir Laravel
+
+Tujuan:
+Membuat aplikasi kasir berbasis Laravel yang memenuhi syarat tugas:
+
+* Dashboard admin
+* Login/logout
+* CRUD
+* Upload file/gambar
+* Manajemen user
+* Deploy di Ubuntu Server VirtualBox
+
+Kondisi Saat Ini:
+
+* Project Laravel dibuat di Windows menggunakan AI Agent VS Code.
+* Project berhasil dipindahkan ke Ubuntu Server VirtualBox menggunakan WinSCP.
+* Ubuntu menggunakan user: ubuntuserver.
+* IP Ubuntu saat ini: 192.168.1.172 (bisa berubah setelah restart jaringan).
+
+Masalah yang Sudah Diselesaikan:
+
+1. SCP gagal karena VirtualBox masih NAT.
+   Solusi:
+
+   * Ubah Network VirtualBox menjadi Bridged Adapter.
+   * Install dan aktifkan openssh-server.
+
+2. Composer install gagal karena ext-gd belum ada.
+   Solusi:
+
+   * sudo apt install php-gd
+
+3. Composer timeout saat download package.
+   Solusi:
+
+   * composer config --global process-timeout 2000
+   * composer install --prefer-dist
+
+4. MySQL error:
+   SQLSTATE[HY000] [1698] Access denied for user 'root'@'localhost'
+   Solusi:
+
+   * Buat user database khusus Laravel.
+
+Perintah yang digunakan:
+
+CREATE DATABASE kasir_laravel;
+
+CREATE USER 'laravel'@'localhost'
+IDENTIFIED BY 'password';
+
+GRANT ALL PRIVILEGES
+ON kasir_laravel.*
+TO 'laravel'@'localhost';
+
+FLUSH PRIVILEGES;
+
+Konfigurasi .env:
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kasir_laravel
+DB_USERNAME=laravel
+DB_PASSWORD=password
+
+5. Gambar produk tidak muncul.
+   Penyebab:
+   Function imageUrl() salah.
+
+   Solusi:
+   Pada app/Models/Product.php:
+
+public function imageUrl()
+{
+if (!$this->image) {
+return null;
+}
+
+```
+return asset('storage/' . $this->image);
+```
+
+}
+
+Lalu:
+
+php artisan optimize:clear
+
+Status Saat Ini:
+✅ Laravel berjalan di Ubuntu
+✅ Database terkoneksi
+✅ Migration berhasil
+✅ Storage link berhasil
+✅ Upload gambar berhasil
+✅ Gambar produk tampil
+✅ Dashboard bisa diakses
+✅ Aplikasi dapat dibuka dari browser
+
+Perintah Penting:
+
+Masuk project:
+cd ~/kasir-laravel
+
+Jalankan aplikasi:
+php artisan serve --host=0.0.0.0 --port=8000
+
+Akses:
+http://192.168.1.172:8000
+
+Checklist yang Masih Perlu Dicek:
+
+* Login admin
+* CRUD produk
+* CRUD kategori
+* CRUD user
+* Upload gambar
+* Transaksi kasir
+* Riwayat transaksi
+* Export PDF
+* Export Excel
+* Responsive mobile
+
+Jika melanjutkan diskusi, anggap aplikasi sudah berhasil di-deploy dan berjalan di Ubuntu Server.
